@@ -369,6 +369,22 @@ nav a{min-height:44px;display:inline-flex;align-items:center;box-sizing:border-b
 .v11y1err{border-color:#e06c6c}.v11y1err h2{color:#ff9a9a}
 @media (max-width:640px){.v11y1terms{grid-template-columns:1fr}.v11y1week a,.v11y1links a{width:100%}}
 
+/* ===== V11 honor-system grades + demo/preview labels ===== */
+.v11sitenote{flex:1 0 100%;width:100%;box-sizing:border-box;order:20;margin:0;padding:6px 12px;font-size:12px;font-weight:700;line-height:1.35;text-align:center;background:rgba(240,179,90,.14);border-bottom:1px solid var(--warn);color:var(--warn);overflow-wrap:anywhere}
+body.imm header{flex-wrap:wrap}
+.v11sample{display:inline-block;margin:4px 0 8px;padding:3px 8px;border:1px solid var(--warn);border-radius:4px;color:var(--warn);font-size:12px;font-weight:700;letter-spacing:.02em}
+.v11honor{margin:0}
+body.v11-y1 header .demo{display:none}
+#lesson .btn,#main .list .btn,#main .row .btn,#ipanel .btn,#exitBtn{min-height:44px;min-width:44px;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center}
+@media (max-width:640px){.v11sitenote{font-size:11px;padding:6px 8px}}
+
+nav a{min-width:44px}
+
+/* keep Back-to-campus below the site-wide note in the immersive header */
+.v8back{top:118px}
+
+@media (prefers-reduced-motion: reduce){body.imm header{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(10,12,22,.92)}}
+
 </style>
 </head>
 <body>
@@ -379,9 +395,10 @@ nav a{min-height:44px;display:inline-flex;align-items:center;box-sizing:border-b
  <nav aria-label="Primary"><ul id="nav"></ul></nav>
  <div class="persist" aria-label="Persistent controls" role="group"><a class="btn ghost" id="toCampus" href="#/campus" aria-keyshortcuts="c">&#8962;<span class="lab"> Return to Campus</span></a><a class="btn" id="resume" href="#/lesson" aria-keyshortcuts="r">&#9654; Resume Learning</a></div>
  <span class="demo" role="note">DEMO DATA, fictional</span>
+<p class="v11sitenote" id="v11sitenote" role="note">Real: Year 1 outline (preview). Everything else: demo sample.</p>
 </header>
 <main id="main" tabindex="-1"></main>
-<footer>Course 101 Campus Prototype V11 development build (Workstreams A–B, based on V10 v1.0). Original generated artwork. Shortcuts: press C for Campus, R to Resume Learning. Experimental prototype. All data is DEMO DATA, fictional. ChatGPT remains the official academic authority. Progress is stored only in this browser (localStorage).</footer>
+<footer>Course 101 Campus Prototype V11 development build (Workstreams A–B, based on V10 v1.0). Original generated artwork. Shortcuts: press C for Campus, R to Resume Learning. Experimental prototype. All data is DEMO DATA, fictional. No grades, accreditation or live integrations are claimed. Progress is stored only in this browser (localStorage).</footer>
 <script type="application/json" id="v11-schedule-data">{
  "schemaVersion": "0.1",
  "datasetType": "demo",
@@ -1743,26 +1760,26 @@ const DATA={
  student:{name:"Demo Student",week:6,targetHours:[15,20],hoursThisWeek:11.5,streak:9,level:4,xp:1340,xpNext:2000},
  depts:[
   {id:"math",name:"Mathematics",code:"MATH",bld:"Hall of Proofs",x:60,y:60,lessons:[
-   {id:"m1",t:"Numbers and arithmetic review",s:"done",g:94},{id:"m2",t:"Algebra: variables and equations",s:"done",g:88},{id:"m3",t:"Functions and graphs",s:"current",g:null},{id:"m4",t:"Trigonometry basics",s:"locked",g:null},{id:"m5",t:"Intro to linear algebra",s:"locked",g:null}],
+   {id:"m1",t:"Numbers and arithmetic review",s:"done",g:null},{id:"m2",t:"Algebra: variables and equations",s:"done",g:null},{id:"m3",t:"Functions and graphs",s:"current",g:null},{id:"m4",t:"Trigonometry basics",s:"locked",g:null},{id:"m5",t:"Intro to linear algebra",s:"locked",g:null}],
    res:["Open textbook: algebra (free)","Graph paper notebook","Desmos-style graphing practice (any free grapher)"]},
   {id:"cs",name:"Computer Science",code:"CS",bld:"Code Foundry",x:330,y:40,lessons:[
-   {id:"c1",t:"What is a program?",s:"done",g:97},{id:"c2",t:"Python setup on macOS",s:"done",g:100},{id:"c3",t:"Variables and types",s:"current",g:null},{id:"c4",t:"Loops and conditions",s:"locked",g:null},{id:"c5",t:"Functions",s:"locked",g:null}],
+   {id:"c1",t:"What is a program?",s:"done",g:null},{id:"c2",t:"Python setup on macOS",s:"done",g:null},{id:"c3",t:"Variables and types",s:"current",g:null},{id:"c4",t:"Loops and conditions",s:"locked",g:null},{id:"c5",t:"Functions",s:"locked",g:null}],
    res:["Official Python tutorial","Terminal cheat sheet","VS Code (free) setup notes"]},
   {id:"ai",name:"AI & Science",code:"AI/SCI",bld:"Neural Observatory",x:600,y:60,lessons:[
-   {id:"a0",t:"Scientific method and experiments",s:"done",g:93},{id:"a1",t:"What AI is and is not",s:"done",g:90},{id:"a2",t:"Data and patterns",s:"available",g:null},{id:"a3",t:"Your first classifier",s:"locked",g:null},{id:"a4",t:"Neural network intuition",s:"locked",g:null}],
+   {id:"a0",t:"Scientific method and experiments",s:"done",g:null},{id:"a1",t:"What AI is and is not",s:"done",g:null},{id:"a2",t:"Data and patterns",s:"available",g:null},{id:"a3",t:"Your first classifier",s:"locked",g:null},{id:"a4",t:"Neural network intuition",s:"locked",g:null}],
    res:["Glossary of AI terms","Free dataset list","Ethics reading pack","Lab notebook template (hypothesis, method, results)"]},
   {id:"elec",name:"Engineering & Robotics",code:"ROBO",bld:"Robotics Lab",x:170,y:250,lessons:[
-   {id:"e1",t:"Voltage, current, resistance",s:"done",g:85},{id:"e2",t:"Ohm's law in practice",s:"current",g:null},{id:"e3",t:"Breadboards and LEDs",s:"locked",g:null},{id:"e4",t:"Microcontroller basics",s:"locked",g:null}],
+   {id:"e1",t:"Voltage, current, resistance",s:"done",g:null},{id:"e2",t:"Ohm's law in practice",s:"current",g:null},{id:"e3",t:"Breadboards and LEDs",s:"locked",g:null},{id:"e4",t:"Microcontroller basics",s:"locked",g:null}],
    res:["Free circuit simulator notes","Component safety guide","Resistor color code chart"]},
   {id:"proj",name:"Engineering Workshop",code:"WKSP",bld:"Maker Workshop",portfolio:[["Design process reflection","Complete","Documented a 5-stage design loop for a desk organiser"],["Unit converter (Python)","In progress","CLI tool converting length, mass and temperature"],["LED traffic light","Planned","Breadboard circuit with timed LEDs"]],x:480,y:250,lessons:[
-   {id:"p1",t:"Engineering design process",s:"done",g:92},{id:"p2",t:"Project 1: Unit converter (Python)",s:"current",g:null},{id:"p3",t:"Project 2: LED traffic light",s:"locked",g:null},{id:"p4",t:"Project 3: Sensor data logger",s:"locked",g:null}],
+   {id:"p1",t:"Engineering design process",s:"done",g:null},{id:"p2",t:"Project 1: Unit converter (Python)",s:"current",g:null},{id:"p3",t:"Project 2: LED traffic light",s:"locked",g:null},{id:"p4",t:"Project 3: Sensor data logger",s:"locked",g:null}],
    res:["Project report template","Portfolio checklist","Bill-of-materials sheet"]}
  ],
  buildings:[
   {id:"cs",n:"Computer Science",sh:"CS",to:"#/dept/cs",img:"cs",px:11,py:25,gx:7,gy:30,su:7,sv:60,sw:10,ry:14,sign:"COMPUTER SCIENCE",col:"#c3b2ff",ii:"int_cs",x:24,y:22,desc:"Programming, Python and computational thinking."},
   {id:"ai",n:"AI & Science",sh:"AI & Sci",to:"#/dept/ai",img:"ai",px:30,py:48,gx:34,gy:57,su:37.6,sv:63,sw:9,ry:0,sign:"AI &amp; SCIENCE",col:"#d8e8ff",ii:"int_ai",x:45,y:14,desc:"Scientific method, data and artificial intelligence."},
   {id:"elec",n:"Engineering & Robotics",sh:"Robotics",to:"#/dept/elec",img:"robotics",px:72,py:52,gx:73,gy:40,su:63.7,sv:64.5,sw:9,ry:0,sign:"ENGINEERING &amp; ROBOTICS",col:"#95e4ff",ii:"int_robotics",x:67,y:22,desc:"Circuits, electronics and robotic systems lab."},
-  {id:"admin",n:"Administration",sh:"Admin",to:"#/admin/overview",img:"admin",px:84,py:32,gx:86,gy:22,su:76,sv:62.5,sw:8,ry:0,sign:"ADMINISTRATION",col:"#cdb8ff",ii:"int_admin",x:83,y:37,desc:"Mission Control, schedule, grades and achievements."},
+  {id:"admin",n:"Administration",sh:"Admin",to:"#/admin/overview",img:"admin",px:84,py:32,gx:86,gy:22,su:76,sv:62.5,sw:8,ry:0,sign:"ADMINISTRATION",col:"#cdb8ff",ii:"int_admin",x:83,y:37,desc:"Mission Control, schedule, records and achievements."},
   {id:"math",n:"Mathematics",sh:"Math",to:"#/dept/math",img:"math",px:50,py:47,gx:50,gy:45,su:50,sv:64.5,sw:10,ry:0,sign:"MATHEMATICS",col:"#a6f1ff",ii:"int_math",x:50,y:47,desc:"Algebra, functions, trigonometry and linear algebra."},
   {id:"lib",n:"Library",sh:"Library",to:"#/library",img:"library",px:14,py:55,gx:22,gy:48,su:22.6,sv:61.5,sw:13,ry:8,sign:"LIBRARY",col:"#bfeaff",ii:"int_library",x:21,y:62,desc:"Searchable resource collection for every subject."},
   {id:"proj",n:"Engineering Workshop",sh:"Workshop",to:"#/dept/proj",img:"workshop",px:91,py:58,gx:94,gy:55,su:90,sv:52,sw:12,ry:-28,sign:"ENGINEERING WORKSHOP",col:"#dccbff",ii:"int_workshop",x:75,y:73,desc:"Hands-on projects and the engineering portfolio."}],
@@ -1790,8 +1807,8 @@ const DATA={
  plan:[["Mon","Mathematics: Functions",3],["Tue","Computer Science: Variables",3],["Wed","Electronics: Ohm's law",2.5],["Thu","AI: Data and patterns",2.5],["Fri","Project 1 build session",3],["Sat","Review + quiz retakes",2.5],["Sun","Rest / reading (optional)",1]],
  assignments:{todo:[["Functions problem set 3","MATH","Oct 19"],["Ohm's law worksheet","ELEC","Oct 20"]],doing:[["Unit converter v1","PROJ","Oct 22"],["Variables quiz","CS","Oct 18"]],done:[["Python setup check","CS","Oct 9"],["Design process reflection","PROJ","Oct 7"]]},
  achievements:[["First Boot","Completed first lesson",1],["Streak x7","7-day study streak",1],["Clean Compile","Ran first Python script",1],["Spark","First circuit calculation",1],["Builder","Finish Project 1",0],["Polymath","Master 10 skills",0]],
- records:[["MATH-01","Numbers and arithmetic review","Quiz",94,"A","Mastered","2026-09-02"],["MATH-02","Algebra: variables and equations","Problem set",88,"B+","Mastered","2026-09-16"],["CS-01","What is a program?","Quiz",97,"A","Mastered","2026-09-04"],["CS-02","Python setup on macOS","Practical",100,"A","Mastered","2026-09-11"],["AI-01","What AI is and is not","Essay",90,"A-","Mastered","2026-09-18"],["ELEC-01","Voltage, current, resistance","Quiz",85,"B","Proficient","2026-09-25"],["PROJ-01","Engineering design process","Reflection",92,"A-","Mastered","2026-10-07"]],
- history:[["2026-10-14","CS-03 Variables and types: step 2 of 4"],["2026-10-12","MATH-03 Functions: started"],["2026-10-07","PROJ-01 graded 92"],["2026-09-25","ELEC-01 graded 85"],["2026-09-18","AI-01 graded 90"]],
+ records:[["MATH-01","Numbers and arithmetic review","Quiz","Submitted (AI-reviewed, honor system)"],["MATH-02","Algebra: variables and equations","Problem set","Submitted (AI-reviewed, honor system)"],["CS-01","What is a program?","Quiz","Submitted (AI-reviewed, honor system)"],["CS-02","Python setup on macOS","Practical","Submitted (AI-reviewed, honor system)"],["AI-01","What AI is and is not","Essay","Submitted (AI-reviewed, honor system)"],["ELEC-01","Voltage, current, resistance","Quiz","Submitted (AI-reviewed, honor system)"],["PROJ-01","Engineering design process","Reflection","Submitted (AI-reviewed, honor system)"]],
+ history:[["2026-10-14","CS-03 Variables and types: step 2 of 4"],["2026-10-12","MATH-03 Functions: started"],["2026-10-07","PROJ-01 submitted (AI-reviewed, honor system)"],["2026-09-25","ELEC-01 submitted (AI-reviewed, honor system)"],["2026-09-18","AI-01 submitted (AI-reviewed, honor system)"]],
  lesson:{id:"CS-03",title:"Variables and types",dept:"cs",steps:[
   {h:"1. What is a variable?",b:"A variable is a name that refers to a value. In Python you create one with the equals sign: <code>speed = 12</code>. Think of it as a labelled box."},
   {h:"2. Types of values",b:"Every value has a type. <code>12</code> is an <code>int</code>, <code>3.5</code> is a <code>float</code>, <code>\"hello\"</code> is a <code>str</code>, and <code>True</code> is a <code>bool</code>."},
@@ -1829,43 +1846,43 @@ const routes={
   <div class="gbar"><div class="zoom" role="group" aria-label="Zoom"><button class="chip" id="zout" type="button" aria-label="Zoom out">&minus;</button><button class="chip" id="zin" type="button" aria-label="Zoom in">+</button></div><span></span><button class="chip" id="tilt" type="button" aria-pressed="false">&#9678; Tilt to look</button></div></section>
   <aside class="ipanel" id="ipanel" aria-label="${esc(b.n)} information"><button class="handle" id="ihandle" type="button" aria-expanded="false" aria-controls="ipc"><span class="grip" aria-hidden="true"></span><span>${esc(b.n)} · details</span></button>
   <div class="ipc" id="ipc"><div class="row" style="justify-content:space-between;margin-bottom:6px"><a class="btn ghost" href="${full}">Open full page &#8599;</a></div><div id="ipbody">${panelBody(id,sub)}</div></div></aside>`},
- map(){const B=DATA.buildings,lbl=b=>{const d=DATA.depts.find(x=>x.id===b.id);return d?`${pct(d)}% complete`:b.id==="admin"?"Hub":"Resources"};
+ map(){const B=DATA.buildings,lbl=b=>{const d=DATA.depts.find(x=>x.id===b.id);return d?"Demo department":b.id==="admin"?"Hub":"Resources"};
   return `<div class="hero"><img src="${IMG.hero}" alt="Aerial night view of the fictional Course 101 campus with seven illuminated buildings" width="1024" height="576"><div class="scan" aria-hidden="true"></div><div class="herotxt"><p class="hud">Course 101 · Aerial campus map</p><h1>Campus Map</h1></div>
   <nav aria-label="Campus map hotspots">${B.map(b=>`<a class="hs" href="${b.to}" style="left:${b.x}%;top:${b.y}%" aria-label="Enter ${esc(b.n)}: ${esc(b.desc)}"><span class="fl">${esc(b.n)}</span><span class="sh" aria-hidden="true">${esc(b.sh)}</span></a>`).join("")}</nav></div>
   ${demo}<p class="sub">Tap a label on the map or a building card. <a href="#/campus">Back to the plaza view</a>. Press C anywhere for the plaza, R to resume your lesson.</p>
   <h2 id="bl">Buildings</h2><div class="cards" role="list" aria-labelledby="bl">${B.map(b=>`<a role="listitem" class="bcard" href="${b.to}" aria-label="Enter ${esc(b.n)}: ${esc(b.desc)} ${lbl(b)}"><img src="${IMG[b.img]}" alt="" loading="lazy" width="600" height="338"><span class="bt"><strong>${esc(b.n)}</strong><span class="sub">${esc(b.desc)}</span><span class="hud" style="margin-top:4px">${lbl(b)}</span></span></a>`).join("")}</div>
   <div class="card" style="margin-top:14px"><h3>Continue Lesson</h3><p class="sub">${esc(DATA.lesson.id)} ${esc(DATA.lesson.title)}, step ${Math.min(load().step+1,DATA.lesson.steps.length)} of ${DATA.lesson.steps.length}</p><a class="btn" href="#/lesson">Continue</a></div>`},
  library(){return `${banner("library","Library · Resource collection","Library")}${demo}<div class="row"><label for="q">Search</label><input type="search" id="q" placeholder="e.g. Python, circuit"><label for="subj">Subject</label><select id="subj"><option value="">All subjects</option>${["General",...DATA.depts.map(d=>d.name)].map(n=>`<option>${esc(n)}</option>`).join("")}</select></div><p class="sub" id="libcount" aria-live="polite"></p><div id="libres"></div>`},
- admin(sub){const tabs=[["overview","Mission Control"],["schedule","Schedule"],["records","Grades & Records"],["achievements","Achievements"]];
+ admin(sub){const tabs=[["overview","Mission Control"],["schedule","Schedule"],["records","Records"],["achievements","Achievements"]];
   const body=sub==="overview"?routes.mission():sub==="records"?routes.records():sub==="schedule"?adminSchedule():sub==="achievements"?adminAch():null;if(body===null)return routes.notfound();
   return `${banner("admin","Administration building","Administration",true)}<nav aria-label="Administration sections"><ul class="subnav">${tabs.map(([k,t])=>`<li><a href="#/admin/${k}" ${k===sub?'aria-current="page"':""}>${t}</a></li>`).join("")}<li><a href="#/skills">Skill Tree &rarr;</a></li></ul></nav>${body}`},
  dept(id){const d=DATA.depts.find(x=>x.id===id);if(!d)return routes.notfound();
   const bi=DATA.buildings.find(x=>x.id===d.id);return `${banner(bi.img,`${d.code} · ${d.bld}`,d.name)}${demo}<p class="sub">${esc(bi.desc)}</p>
-  <div class="grid"><div class="card glow">${gauge(pct(d),100,"Department progress","%")}</div><div class="card"><h3>Status</h3><p class="sub">${d.lessons.filter(l=>l.s==="done").length} done, ${d.lessons.filter(l=>l.s==="locked").length} locked</p>${bar(pct(d),d.name+" progress")}</div></div>
-  <h2>Lessons</h2><div class="card"><ul class="list">${d.lessons.map((l,i)=>{const lk=l.s==="locked";const lab={done:"Mastered",current:"In progress",available:"Unlocked",locked:"Locked"}[l.s];return `<li><span>${lk?"&#128274; ":""}<strong>Level ${i+1}</strong> ${esc(l.t)}</span><span class="row"><span class="tag t-${l.s}">${lab}${l.g!=null?" · "+l.g:""}</span>${lk?`<button class="btn ghost" disabled aria-label="${esc(l.t)} locked: complete previous level">Locked</button>`:(id==="cs"&&l.id==="c3")?`<a class="btn" href="#/lesson">Continue</a>`:`<button class="btn ghost" data-toast="DEMO: ${esc(l.t)} would open in its ChatGPT instructor conversation.">Open</button>`}</span></li>`}).join("")}</ul></div>
+  <div class="card v11honor"><p><strong>AI-reviewed, honor system</strong></p><p class="sub">No numeric scores or letter grades are shown.</p></div>${sampleLabel}
+  <h2>Lessons</h2><div class="card"><ul class="list">${d.lessons.map((l,i)=>{const lk=l.s==="locked";const lab={done:"Submitted (AI-reviewed, honor system)",current:"In progress",available:"Not started",locked:"Locked"}[l.s];return `<li><span>${lk?"&#128274; ":""}<strong>Level ${i+1}</strong> ${esc(l.t)}</span><span class="row"><span class="tag t-${l.s}">${lab}</span>${lk?`<button class="btn ghost" disabled aria-label="${esc(l.t)} locked: complete previous level">Locked</button>`:(id==="cs"&&l.id==="c3")?`<a class="btn" href="#/lesson">Continue</a>`:`<button class="btn ghost" data-toast="DEMO: ${esc(l.t)} would open in its ChatGPT instructor conversation.">Open</button>`}</span></li>`}).join("")}</ul></div>
   ${d.portfolio?`<h2>Project portfolio</h2><div class="grid">${d.portfolio.map(p=>`<div class="card"><h3>${esc(p[0])}</h3><span class="tag ${p[1]==="Complete"?"t-done":p[1]==="In progress"?"t-current":"t-locked"}">${p[1]}</span><p class="sub">${esc(p[2])}</p></div>`).join("")}</div>`:""}
   <h2>Resources</h2><div class="card"><ul class="list">${d.res.map(r=>`<li>${esc(r)}<span class="tag">free</span></li>`).join("")}</ul></div>
   <div class="row" style="margin-top:14px"><a class="btn ghost" href="#/skills">View skill tree</a><a class="btn ghost" href="#/library">Open Library</a></div>`},
  mission(){const S=DATA.student,tot=DATA.plan.reduce((a,p)=>a+p[2],0),A=DATA.assignments;
   const col=(t,k)=>`<div class="card"><h3>${t} (${A[k].length})</h3><ul class="list">${A[k].map(a=>`<li><span>${esc(a[0])}<br><span class="sub">${a[1]} · due ${a[2]}</span></span></li>`).join("")}</ul></div>`;
   return `<p class="hud">Mission Control · Week ${S.week}</p><h1>Mission Control</h1>${demo}
-  <div class="grid"><div class="card glow">${gauge(S.hoursThisWeek,S.targetHours[1],"Hours this week","h")}</div><div class="card glow">${gauge(S.streak,14,"Study streak (days)")}</div><div class="card glow">${gauge(Math.round(100*DATA.skills.filter(s=>s.st==="mastered").length/DATA.skills.length),100,"Skills mastered","%")}</div><div class="card glow"><p class="hud">Level ${S.level}</p><h3>${S.xp} / ${S.xpNext} XP</h3>${bar(Math.round(100*S.xp/S.xpNext),"Experience to next level")}<p class="sub">Target ${S.targetHours[0]}-${S.targetHours[1]} h/week</p></div></div>
-  <h2>Subject progress</h2><div class="card">${DATA.depts.map(d=>`<div style="margin:6px 0"><div class="row" style="justify-content:space-between"><a href="#/dept/${d.id}">${esc(d.name)}</a><span class="sub">${pct(d)}%</span></div>${bar(pct(d),d.name)}</div>`).join("")}</div>
+  <div class="grid"><div class="card glow">${gauge(S.hoursThisWeek,S.targetHours[1],"Hours this week","h")}</div><div class="card glow">${gauge(S.streak,14,"Study streak (days)")}</div><div class="card glow"><p><strong>AI-reviewed, honor system</strong></p><p class="sub">Skill progress is shown without scores.</p></div><div class="card glow v11honor"><p><strong>AI-reviewed, honor system</strong></p><p class="sub">Target ${S.targetHours[0]}-${S.targetHours[1]} h/week. No experience points or level scores are shown.</p></div></div>
+  <h2>Subject progress</h2><div class="card v11honor"><p><strong>AI-reviewed, honor system</strong></p><p class="sub">No mastery percentages are shown.</p><p>${DATA.depts.map(d=>`<a href="#/dept/${d.id}">${esc(d.name)}</a>`).join(" · ")}</p></div>
   <h2>Weekly study plan (${tot} h planned)</h2><div class="card tablewrap"><table><caption class="sub" style="text-align:left">Planned hours, DEMO</caption><thead><tr><th scope="col">Day</th><th scope="col">Focus</th><th scope="col">Hours</th></tr></thead><tbody>${DATA.plan.map(p=>`<tr><td>${p[0]}</td><td>${esc(p[1])}</td><td>${p[2]}</td></tr>`).join("")}</tbody></table></div>
   <h2>Assignment board</h2><div class="grid">${col("To do","todo")}${col("In progress","doing")}${col("Done","done")}</div>
   <h2>Achievements</h2><div class="grid">${DATA.achievements.map((a,i)=>`<div class="card badge ${a[2]?"":"lockedb"}">${pxBadge(i,a[2])}<div><h3>${esc(a[0])}</h3><span class="sub">${esc(a[1])}${a[2]?"":" (locked)"}</span></div></div>`).join("")}</div>
   <h2>Quick links</h2><div class="row"><a class="btn" href="#/lesson">Continue Lesson</a><a class="btn ghost" href="#/skills">Skill tree</a><a class="btn ghost" href="#/admin/records">Records</a></div>`},
  skills(){const S=DATA.skills,by=Object.fromEntries(S.map(s=>[s.id,s]));let e="";S.forEach(s=>s.p.forEach(p=>{const a=by[p];e+=`<path class="edge" data-from="${p}" data-to="${s.id}" d="${a.y===s.y?`M${a.x} ${a.y-24} Q${(a.x+s.x)/2} ${a.y-75} ${s.x} ${s.y-24}`:`M${a.x} ${a.y+24} C${a.x} ${(a.y+s.y)/2} ${s.x} ${(a.y+s.y)/2} ${s.x} ${s.y-24}`}"/>`}));
-  const n=S.map(s=>`<g class="node ${s.st}" role="button" tabindex="0" data-id="${s.id}" aria-label="${esc(s.n)}, ${s.st}${s.p.length?", requires "+s.p.map(p=>by[p].n).join(", "):""}"><circle cx="${s.x}" cy="${s.y}" r="24"/><text x="${s.x}" y="${s.y+4}">${s.st==="locked"?"🔒":s.st==="mastered"?"★":"●"}</text><text x="${s.x}" y="${s.y+40}">${esc(s.n)}</text></g>`).join("");
+  const n=S.map(s=>`<g class="node ${s.st}" role="button" tabindex="0" data-id="${s.id}" aria-label="${esc(s.n)}, ${skillLab[s.st]||s.st}${s.p.length?", requires "+s.p.map(p=>by[p].n).join(", "):""}"><circle cx="${s.x}" cy="${s.y}" r="24"/><text x="${s.x}" y="${s.y+4}">${s.st==="locked"?"🔒":s.st==="mastered"?"★":"●"}</text><text x="${s.x}" y="${s.y+40}">${esc(s.n)}</text></g>`).join("");
   return `<h1>Skill Tree</h1>${demo}<p class="sub">Select a node (click, or Tab then Enter/Space) to see details and highlight its prerequisite chain. Arrow keys move between nodes. Esc clears.</p>
-  <div class="legend"><span class="tag t-mastered">★ Mastered</span><span class="tag t-available">● Available</span><span class="tag t-locked">🔒 Locked</span></div>
+  <div class="legend"><span class="tag t-mastered">★ Submitted (AI-reviewed, honor system)</span><span class="tag t-available">● Not started</span><span class="tag t-locked">🔒 Locked</span></div>
   <div class="tablewrap"><svg class="tree" viewBox="0 -40 820 500" style="min-width:560px" role="group" aria-label="Prerequisite skill tree">${["MATH","CS","AI/SCI","ROBO","WKSP"].map((t,i)=>`<text x="${[80,250,420,590,740][i]}" y="22" text-anchor="middle" fill="#5fd4f4" font-size="11" font-family="ui-monospace,Menlo,monospace">${t}</text>`).join("")}${e}${n}</svg></div>
   <div class="card" id="detail" aria-live="polite" style="margin-top:12px"><p class="sub">No skill selected.</p></div>`},
- lesson(){return `<p><a href="#/dept/cs">&larr; Computer Science</a> · <a href="#/skills">Skill tree</a></p><p class="hud">${esc(DATA.lesson.id)} · Example lesson</p><h1>${esc(DATA.lesson.title)}</h1>${demo}<div id="lesson"></div>`},
- records(){const R=DATA.records,avg=Math.round(R.reduce((a,r)=>a+r[3],0)/R.length);
-  return `<h1>Academic Records</h1>${demo}<p class="sub">Fictional transcript. In Course 101 the official record is kept outside this prototype.</p>
-  <div class="grid"><div class="card glow">${gauge(avg,100,"Average score")}</div><div class="card"><h3>Mastery by department</h3>${DATA.depts.map(d=>`<div class="row" style="justify-content:space-between"><span>${esc(d.name)}</span><span class="sub">${pct(d)}%</span></div>${bar(pct(d),d.name+" mastery")}`).join("")}</div></div>
-  <h2>Grades</h2><div class="card tablewrap"><table><caption class="sub" style="text-align:left">Assessments (DEMO)</caption><thead><tr><th scope="col">Code</th><th scope="col">Lesson</th><th scope="col">Type</th><th scope="col">Score</th><th scope="col">Grade</th><th scope="col">Mastery</th><th scope="col">Date</th></tr></thead><tbody>${R.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>
+ lesson(){return `<p><a href="#/dept/cs">&larr; Computer Science</a> · <a href="#/skills">Skill tree</a></p><p class="hud">${esc(DATA.lesson.id)} · Example lesson</p><h1>${esc(DATA.lesson.title)}</h1>${demo}${sampleLabel}<div id="lesson"></div>`},
+ records(){const R=DATA.records;
+  return `<h1>Academic Records</h1>${demo}${sampleLabel}<p class="sub">Demo sample only. Grades always read: AI-reviewed, honor system. This is not an official transcript, and no accreditation is claimed.</p>
+  <div class="card v11honor"><p><strong>AI-reviewed, honor system</strong></p><p class="sub">No numeric scores or letter grades are shown.</p></div>
+  <h2>Submissions</h2><div class="card"><ul class="list">${R.map(r=>`<li><span>${esc(r[0])} · ${esc(r[1])}</span><span class="sub">${esc(r[2])} · ${esc(r[3])}</span></li>`).join("")}</ul></div>
   <h2>History</h2><div class="card"><ul class="list">${DATA.history.map(h=>`<li><span>${esc(h[1])}</span><span class="sub">${h[0]}</span></li>`).join("")}</ul></div>`},
  notfound(){return `<h1>Not found</h1>${demo}<p><a href="#/campus">Return to campus</a></p>`}
 };
@@ -1965,7 +1982,7 @@ function initPanel(id){const pb=$("#ipbody"),h=$("#ihandle"),pn=$("#ipanel");if(
 function banner(k,hud,title,noH1){return `<div class="banner"><img src="${IMG[k]}" alt="" width="600" height="338"><div class="bx"><p class="hud">${esc(hud)}</p>${noH1?`<p style="margin:0;font-size:24px;font-weight:700;text-shadow:0 2px 8px #000">${esc(title)}</p>`:`<h1>${esc(title)}</h1>`}</div></div>`}
 function adminSchedule(){const tot=DATA.plan.reduce((a,p)=>a+p[2],0),A=DATA.assignments,col=(t,k)=>`<div class="card"><h3>${t} (${A[k].length})</h3><ul class="list">${A[k].map(a=>`<li><span>${esc(a[0])}<br><span class="sub">${a[1]} · due ${a[2]}</span></span></li>`).join("")}</ul></div>`;
  return `<h1>Schedule</h1>${demo}<h2>Weekly study plan (${tot} h planned, target ${DATA.student.targetHours.join("-")} h)</h2><div class="card tablewrap"><table><caption class="sub" style="text-align:left">Planned hours, DEMO</caption><thead><tr><th scope="col">Day</th><th scope="col">Focus</th><th scope="col">Hours</th></tr></thead><tbody>${DATA.plan.map(p=>`<tr><td>${p[0]}</td><td>${esc(p[1])}</td><td>${p[2]}</td></tr>`).join("")}</tbody></table></div><h2>Assignment board</h2><div class="grid">${col("To do","todo")}${col("In progress","doing")}${col("Done","done")}</div>`}
-function adminAch(){const S=DATA.student;return `<h1>Achievements</h1>${demo}<div class="card glow"><p class="hud">Level ${S.level}</p><h3>${S.xp} / ${S.xpNext} XP</h3>${bar(Math.round(100*S.xp/S.xpNext),"Experience to next level")}</div><h2>Badges</h2><div class="grid">${DATA.achievements.map((a,i)=>`<div class="card badge ${a[2]?"":"lockedb"}">${pxBadge(i,a[2])}<div><h3>${esc(a[0])}</h3><span class="sub">${esc(a[1])}${a[2]?"":" (locked)"}</span></div></div>`).join("")}</div>`}
+function adminAch(){const S=DATA.student;return `<h1>Achievements</h1>${demo}<div class="card glow v11honor"><p><strong>AI-reviewed, honor system</strong></p><p class="sub">No experience points or level scores are shown.</p></div><h2>Badges</h2><div class="grid">${DATA.achievements.map((a,i)=>`<div class="card badge ${a[2]?"":"lockedb"}">${pxBadge(i,a[2])}<div><h3>${esc(a[0])}</h3><span class="sub">${esc(a[1])}${a[2]?"":" (locked)"}</span></div></div>`).join("")}</div>`}
 function renderLibrary(){const q=$("#q"),sel=$("#subj"),out=$("#libres");if(!out)return;const items=[...DATA.library.map(x=>({s:x[0],t:x[1],k:x[2]})),...DATA.depts.flatMap(d=>d.res.map(r=>({s:d.name,t:r,k:"Resource"})))];
  const draw=()=>{const f=q.value.trim().toLowerCase(),sv=sel.value,m=items.filter(x=>(!sv||x.s===sv)&&(!f||(x.t+" "+x.s+" "+x.k).toLowerCase().includes(f)));$("#libcount").textContent=`${m.length} of ${items.length} resources shown`;
   const subs=[...new Set(m.map(x=>x.s))];out.innerHTML=subs.length?subs.map(su=>`<h2>${esc(su)}</h2><div class="card"><ul class="list">${m.filter(x=>x.s===su).map(x=>`<li>${esc(x.t)}<span class="tag">${esc(x.k)} · free</span></li>`).join("")}</ul></div>`).join(""):'<p class="sub">No resources match.</p>'};
@@ -1991,7 +2008,7 @@ function selectSkill(id){const by=Object.fromEntries(DATA.skills.map(s=>[s.id,s]
  document.querySelectorAll(".node").forEach(n=>{n.classList.toggle("sel",n.dataset.id===id);n.classList.toggle("hl",c.has(n.dataset.id)&&n.dataset.id!==id);n.setAttribute("aria-pressed",n.dataset.id===id)});
  document.querySelectorAll(".edge").forEach(e=>e.classList.toggle("hl",c.has(e.dataset.to)&&c.has(e.dataset.from)));
  const dep=DATA.depts.find(d=>d.id===s.d),unl=DATA.skills.filter(x=>x.p.includes(id)).map(x=>x.n);
- $("#detail").innerHTML=`<p class="hud">${esc(dep.code)} skill</p><h3>${esc(s.n)} <span class="tag t-${s.st}">${s.st}</span></h3><p>Prerequisite chain: ${c.size>1?[...c].filter(x=>x!==id).map(x=>esc(by[x].n)).join(", "):"none"}</p><p>Unlocks: ${unl.length?unl.map(esc).join(", "):"nothing yet"}</p><a class="btn ghost" href="#/dept/${dep.id}">Go to ${esc(dep.name)}</a>`}
+ $("#detail").innerHTML=`<p class="hud">${esc(dep.code)} skill</p><h3>${esc(s.n)} <span class="tag t-${s.st}">${skillLab[s.st]||s.st}</span></h3><p>Prerequisite chain: ${c.size>1?[...c].filter(x=>x!==id).map(x=>esc(by[x].n)).join(", "):"none"}</p><p>Unlocks: ${unl.length?unl.map(esc).join(", "):"nothing yet"}</p><a class="btn ghost" href="#/dept/${dep.id}">Go to ${esc(dep.name)}</a>`}
 function clearSkill(){document.querySelectorAll(".node,.edge").forEach(n=>n.classList.remove("sel","hl"));const d=$("#detail");if(d)d.innerHTML='<p class="sub">No skill selected.</p>'}
 /* ===== Router ===== */
 function render(){const h=location.hash;if(REDIRECT[h]!==undefined){location.replace(REDIRECT[h]);if(!render.started){render.started=true;}return}
@@ -1999,7 +2016,8 @@ function render(){const h=location.hash;if(REDIRECT[h]!==undefined){location.rep
  if(r==="in"){html=routes.interior(parts[1]);if(html===null)html=routes.notfound()}else if(r==="dept")html=routes.dept(parts[1]);else if(r==="course")html=routes.course(decodeURIComponent(parts.slice(1).join("/")));else if(r==="admin")html=routes.admin(parts[1]);else if(["campus","map","library","skills","lesson","schedule"].includes(r))html=routes[r]();else html=routes.notfound();
  m.innerHTML=html;$("#nav").innerHTML=NAV.map(([href,t])=>`<li><a href="${href}" ${h.startsWith(href)||(href==="#/campus"&&h.startsWith("#/dept"))?'aria-current="page"':""}>${t}</a></li>`).join("");
  const st=load();$("#resume").innerHTML=`\u25B6 Resume<span class="rl"> Learning · step</span> ${Math.min(st.step+1,DATA.lesson.steps.length)}/${DATA.lesson.steps.length}`;$("#resume").setAttribute("aria-label",`Resume Learning: ${DATA.lesson.id} ${DATA.lesson.title}, step ${Math.min(st.step+1,DATA.lesson.steps.length)} of ${DATA.lesson.steps.length}. Shortcut R`);$("#toCampus").setAttribute("aria-label","Return to Campus. Shortcut C");
- document.title=(m.querySelector("h1")||{}).textContent+" · Course 101 Campus (DEMO)";
+ document.title=(m.querySelector("h1")||{}).textContent+" · Course 101 Campus "+(location.hash.indexOf("#/schedule/year1")===0?"(PREVIEW)":"(DEMO)");
+ document.body.classList.toggle("v11-y1",location.hash.indexOf("#/schedule/year1")===0);
  document.body.classList.toggle("imm",r==="campus"||(r==="in"&&!!$("#ipanel")));document.body.classList.remove("menu-open");$("#menuBtn").setAttribute("aria-expanded","false");if(r==="lesson")renderLesson();if(r==="campus")initCampus();if(r==="in"&&$("#ipanel"))initInterior(parts[1]);if(r==="library")renderLibrary();window.scrollTo(0,0);if(render.started)m.focus({preventScroll:true});render.started=true}
 document.addEventListener("click",e=>{if(e.target.closest(".skip")){e.preventDefault();$("#main").focus();return}const b=e.target.closest(".bld,.ib");if(b){location.hash=b.dataset.href;return}const n=e.target.closest(".node");if(n){selectSkill(n.dataset.id);return}const t=e.target.closest("[data-toast]");if(t)toast(t.dataset.toast)});
 document.addEventListener("keydown",e=>{const a=document.activeElement;
@@ -2154,6 +2172,12 @@ document.addEventListener("keydown",e=>{const t=e.target;if(t&&(t.tagName==="INP
 document.addEventListener("keyup",e=>{if(!V9)return;if(e.key==="ArrowLeft"||e.key==="ArrowRight")V9.key.x=0;if(e.key==="ArrowUp"||e.key==="ArrowDown")V9.key.y=0});
 window.addEventListener("resize",()=>v9Layout());
 
+/* ===== V11 demo vs preview labels ===== */
+const SAMPLE_LABEL="DEMO (sample content, not real Course 101)";
+const sampleLabel=`<p class="v11sample" role="note" data-v11-sample>${SAMPLE_LABEL}</p>`;
+const HONOR="AI-reviewed, honor system";
+const skillLab={mastered:"Submitted (AI-reviewed, honor system)",available:"Not started",locked:"Locked",current:"In progress"};
+
 /* ===== V11 Workstream A: weekly schedule (SYNTHETIC demo data only) ===== */
 const SCHED=(()=>{
  const DAYS=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"],DAYN={Mon:"Monday",Tue:"Tuesday",Wed:"Wednesday",Thu:"Thursday",Fri:"Friday",Sat:"Saturday",Sun:"Sunday"};
@@ -2202,7 +2226,7 @@ const SCHED=(()=>{
   const c=v.courses[n.courseId];return `<section class="card v11next" id="v11next" aria-labelledby="v11nh"><h2 id="v11nh">Next session in this synthetic week</h2>${label}<p><strong>${esc(DAYN[n.day])} ${fmtT(n.start)} PT</strong> · ${esc(c.subject)} (${esc(c.id)}) · ${esc(n.sessionType)} · ${fmtDur(n.durationMin)}</p><p class="sub">Shown for planning only. Nothing is enrolled, assigned or released.</p></section>`}
  function view(){const d=data(),v=validate(d);
   const y1entry=`<p class="v11y1entry"><a class="btn ghost" href="#/schedule/year1">Year 1 outline (PREVIEW)</a></p>`;
-  const head=`<h1>Weekly schedule</h1>${label}${demo}${y1entry}<p class="v11tz">Week runs Monday to Sunday. All times are local time, <strong>America/Los_Angeles</strong> (Pacific Time).</p>`;
+  const head=`<h1>Weekly schedule</h1>${label}${demo}${sampleLabel}${y1entry}<p class="v11tz">Week runs Monday to Sunday. All times are local time, <strong>America/Los_Angeles</strong> (Pacific Time).</p>`;
   if(!v.ok)return head+`<section class="card v11err" id="v11err" role="alert" aria-labelledby="v11eh"><h2 id="v11eh">Schedule data rejected</h2><p>The embedded schedule data failed validation, so no sessions, totals or next class are shown. Nothing was guessed.</p><ul>${v.errors.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></section>`+tile(null)+fallback();
   const ev=scheduled(v),tot=ev.reduce((a,e)=>a+e.durationMin,0),[lo,hi]=v.data.targetHoursPerWeek,th=tot/60,st=th<lo?"below":th>hi?"above":"within";
   const days=DAYS.map(dy=>{const l=ev.filter(e=>e.day===dy).sort((a,b)=>a.start<b.start?-1:1),m=l.reduce((a,e)=>a+e.durationMin,0);
@@ -2251,7 +2275,7 @@ const COURSES=(()=>{
  const data=()=>raw===null?embedded():raw;
  const badge=s=>`<span class="v11badge v11b-${s}" data-state="${s}">${STATES[s]}</span>`;
  const prop=c=>ACCEPTED.includes(c.releaseState)?"":`<span class="v11prop" data-proposal>PROPOSAL, not yet accepted</span>`;
- const label='<p class="v11syn" role="note" data-v11-demo>DEMO COURSE DATA, FICTIONAL / PLACEHOLDER CONTENT</p>';
+ const label='<p class="v11syn" role="note" data-v11-demo>DEMO COURSE DATA, FICTIONAL / PLACEHOLDER CONTENT</p>'+sampleLabel;
  function err(v){return `<section class="card v11err" id="v11cerr" role="alert" aria-labelledby="v11ceh"><h2 id="v11ceh">Course data rejected</h2><p>The embedded course data failed validation, so no courses are shown. Nothing was guessed and nothing was unlocked.</p><ul>${v.errors.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></section>`}
  function list(dept){const v=validate(data());if(!v.ok)return `<section class="v11courses" aria-labelledby="v11ch-${dept}"><h2 id="v11ch-${dept}">Courses</h2>${err(v)}</section>`;
   const cs=v.data.courses.filter(c=>c.dept===dept);
@@ -2319,7 +2343,7 @@ const YEAR1=(()=>{
  function msList(w){const ms=w.project_milestones||[];return ms.length?`<h3>Milestones</h3><ul class="v11y1ms" data-y1-milestones>${ms.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}
  function topics(w){return `<ul class="v11y1topics">${(w.topics||[]).map(t=>`<li>${esc(t)}</li>`).join("")}</ul>`}
  function links(extra){return `<p class="v11y1links">${extra}<a class="btn ghost" href="#/schedule">Weekly schedule</a></p>`}
- function head(title){return `<h1>${esc(title)}</h1>${badge}${demo}${banner()}`}
+ function head(title){return `<h1>${esc(title)}</h1>${badge}${banner()}`}
  function overview(v){const d=v.data,terms=Array.isArray(d.terms)?d.terms:[];
   const proj=(Array.isArray(d.projects)?d.projects:[]).map(p=>`<section class="card v11y1proj"><h2>${esc(p.name||"Project")}</h2><p>${esc(p.summary||"")}</p>${p.milestones&&p.milestones.length?`<p class="sub">Planned milestones (preview only, not open): ${p.milestones.map(m=>`Week ${m.week} — ${esc(m.name)}`).join("; ")}.</p>`:""}</section>`).join("");
   const blocks=terms.map(t=>{const [a,b]=(String(t.weeks||"").split("-").map(Number));const weeks=v.data.weeks.filter(w=>w.week>=a&&w.week<=b);
