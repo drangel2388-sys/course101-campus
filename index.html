@@ -443,7 +443,7 @@ nav a{min-width:44px}
 /* Department switcher + Go to class */
 .v11deptbar{flex:1 0 100%;width:100%;box-sizing:border-box;background:transparent;border-top:1px solid var(--line);padding:8px 0 2px;margin:4px 0 0;z-index:auto;position:static}
 .v11deptbar-inner{display:flex;flex-wrap:wrap;gap:8px;align-items:center;max-width:1150px;margin:0 auto}
-.v11gotoclass{min-height:44px;min-width:44px;display:inline-flex;align-items:center;justify-content:center;padding:10px 18px;font-weight:800;font-size:16px;letter-spacing:.02em;box-sizing:border-box}
+.v11gotoclass{min-height:44px;min-width:0;max-width:100%;display:inline-flex;align-items:center;justify-content:center;padding:10px 16px;font-weight:800;font-size:16px;letter-spacing:normal;line-height:1.25;box-sizing:border-box;text-align:center;white-space:normal;overflow:visible;overflow-wrap:anywhere;word-break:break-word}
 .v11depttabs{display:flex;flex-wrap:wrap;gap:8px;flex:1}
 .v11depttab{min-height:44px;min-width:44px;display:inline-flex;align-items:center;justify-content:center;padding:8px 12px;border:1px solid var(--line);border-radius:6px;text-decoration:none;color:inherit;box-sizing:border-box;font-weight:700;background:var(--bg3)}
 .v11depttab[aria-current="page"]{border-color:var(--acc,#5fd4f4);background:rgba(95,212,244,.14)}
@@ -465,9 +465,10 @@ body.imm #v11sitenote{display:block;max-width:min(640px,72vw);white-space:nowrap
 body.imm header nav{z-index:40}
 .v11deptbar{position:relative;z-index:1}
 @media (max-width:640px){
-  .v11deptbar-inner{flex-direction:row;flex-wrap:nowrap;align-items:center;gap:6px}
-  .v11gotoclass{width:auto;flex:0 1 auto;max-width:58%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  .v11depttabs{width:auto;flex:1 1 auto;flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .v11deptbar,.v11deptbar-inner{max-width:100%;min-width:0;box-sizing:border-box}
+  .v11deptbar-inner{flex-direction:column;flex-wrap:wrap;align-items:stretch;gap:8px}
+  .v11gotoclass{width:100%;max-width:100%;flex:1 1 100%;white-space:normal;overflow:visible;text-overflow:clip;letter-spacing:normal;padding:10px 12px}
+  .v11depttabs{width:100%;flex:1 1 100%;flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch}
   .v11depttab{width:auto;flex:0 0 auto;white-space:nowrap}
 }
 
@@ -497,6 +498,12 @@ body.has-v11deptbar .v8back{top:calc(var(--v11-header-h,118px) + 8px)}
 
 .v11depttabs{scrollbar-width:none;-ms-overflow-style:none}
 .v11depttabs::-webkit-scrollbar{display:none;height:0;width:0}
+
+/* Keep the department switcher visible on the immersive campus: the
+   hamburger rule is body.imm header nav { display:none }. */
+body.imm header .v11depttabs,
+body.imm header nav.v11depttabs{display:flex;position:relative;top:auto;left:auto;right:auto;background:transparent;border:none;border-radius:0;padding:0;z-index:1}
+body.imm.menu-open header nav.v11depttabs{display:flex}
 
 </style>
 </head>
@@ -2072,7 +2079,7 @@ const CLASSNAV=(()=>{
   const weekTab=`<a class="v11depttab" data-nav="thisweek" href="#/thisweek"${onWeek?' aria-current="page"':""}>This week</a>`;
   return `<div class="v11deptbar-inner">
    <a class="btn v11gotoclass" id="v11gotoclass" data-go-class="bar" href="${href}">${esc(goLabel())}</a>
-   <nav class="v11depttabs" id="v11depttabs" aria-label="Departments">${weekTab}${tabs}</nav>
+   <div class="v11depttabs" id="v11depttabs" role="navigation" aria-label="Departments">${weekTab}${tabs}</div>
   </div>`}
  function ensureBar(){let bar=document.getElementById("v11deptbar");
   const header=document.querySelector("header");
