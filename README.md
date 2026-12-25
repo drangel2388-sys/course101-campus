@@ -1,2 +1,3 @@
-# Course 101 Campus (DEMO)
-V11 dev preview. All data is fictional demo data.
+# Course 101 Campus
+
+The online virtual campus for Course 101.
